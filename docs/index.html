@@ -27,28 +27,36 @@
 
   <div class="layout">
     <aside class="sidebar" id="sidebar">
-      <div class="nav-group-title">Getting Started</div>
-      <a class="nav-link active" href="#overview">Overview &amp; Key Features</a>
-      <a class="nav-link" href="#packages">Packages</a>
-      <a class="nav-link" href="#installation">Installation</a>
-      <a class="nav-link" href="#quickstart">Quick Start &amp; Configuration</a>
+      <details class="nav-group" open>
+        <summary class="nav-group-title">Getting Started</summary>
+        <a class="nav-link active" href="#overview">Overview &amp; Key Features</a>
+        <a class="nav-link" href="#packages">Packages</a>
+        <a class="nav-link" href="#installation">Installation</a>
+        <a class="nav-link" href="#quickstart">Quick Start &amp; Configuration</a>
+      </details>
 
-      <div class="nav-group-title">KPG-2 Core Flows</div>
-      <a class="nav-link" href="#initiation">Payment Initiation</a>
-      <a class="nav-link" href="#verification">Lookup &amp; Verification</a>
-      <a class="nav-link" href="#recovery">Timeout &amp; Ambiguous Recovery</a>
-      <a class="nav-link" href="#idempotency">Idempotency Protection</a>
+      <details class="nav-group" open>
+        <summary class="nav-group-title">KPG-2 Core Flows</summary>
+        <a class="nav-link" href="#initiation">Payment Initiation</a>
+        <a class="nav-link" href="#verification">Lookup &amp; Verification</a>
+        <a class="nav-link" href="#recovery">Timeout &amp; Ambiguous Recovery</a>
+        <a class="nav-link" href="#idempotency">Idempotency Protection</a>
+      </details>
 
-      <div class="nav-group-title">ASP.NET Core &amp; Legacy</div>
-      <a class="nav-link" href="#aspnetcore">ASP.NET Core Integration</a>
-      <a class="nav-link" href="#endpoints">Minimal API Endpoints</a>
-      <a class="nav-link" href="#legacy">Legacy v2 Support</a>
+      <details class="nav-group" open>
+        <summary class="nav-group-title">ASP.NET Core &amp; Legacy</summary>
+        <a class="nav-link" href="#aspnetcore">ASP.NET Core Integration</a>
+        <a class="nav-link" href="#endpoints">Minimal API Endpoints</a>
+        <a class="nav-link" href="#legacy">Legacy v2 Support</a>
+      </details>
 
-      <div class="nav-group-title">Operations &amp; Reference</div>
-      <a class="nav-link" href="#operations">Refunds, Transactions &amp; Banks</a>
-      <a class="nav-link" href="#security">Security &amp; Observability</a>
-      <a class="nav-link" href="#api">API Reference</a>
-      <a class="nav-link" href="#links">Links &amp; License</a>
+      <details class="nav-group" open>
+        <summary class="nav-group-title">Operations &amp; Reference</summary>
+        <a class="nav-link" href="#operations">Refunds, Transactions &amp; Banks</a>
+        <a class="nav-link" href="#security">Security &amp; Observability</a>
+        <a class="nav-link" href="#api">API Reference</a>
+        <a class="nav-link" href="#links">Links &amp; License</a>
+      </details>
     </aside>
 
     <main class="content">
@@ -308,16 +316,28 @@ if (result.IsVerified)
       const tocSearch = document.getElementById('tocSearch');
       const navLinks = Array.from(document.querySelectorAll('.nav-link'));
 
-      // Theme persistence
-      const savedTheme = localStorage.getItem('khalti-docs-theme') || 'dark';
-      root.setAttribute('data-theme', savedTheme);
-      themeToggle.textContent = savedTheme === 'dark' ? 'Light Mode' : 'Dark Mode';
+      // Theme persistence & system preference
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)');
+      const getInitialTheme = () => localStorage.getItem('khalti-docs-theme') || (prefersLight && prefersLight.matches ? 'light' : 'dark');
+      const applyTheme = (theme) => {
+        root.setAttribute('data-theme', theme);
+        themeToggle.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+      };
+
+      applyTheme(getInitialTheme());
+
+      if (prefersLight && prefersLight.addEventListener) {
+        prefersLight.addEventListener('change', (e) => {
+          if (!localStorage.getItem('khalti-docs-theme')) {
+            applyTheme(e.matches ? 'light' : 'dark');
+          }
+        });
+      }
 
       themeToggle.addEventListener('click', () => {
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
         localStorage.setItem('khalti-docs-theme', next);
-        themeToggle.textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+        applyTheme(next);
       });
 
       // Mobile menu toggle

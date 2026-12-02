@@ -140,6 +140,8 @@ body {
   padding-right: 8px;
 }
 .nav-group-title {
+  cursor: pointer;
+  user-select: none;
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
