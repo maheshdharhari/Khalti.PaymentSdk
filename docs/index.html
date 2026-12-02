@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khalti.PaymentSdk — .NET Documentation (v1.1.0)</title>
+  <meta name="description" content="Official documentation for Khalti.PaymentSdk: production-grade .NET SDK for Khalti Payment Gateway v2 (KPG-2), ASP.NET Core integration, idempotency, timeout recovery, refunds, and legacy v2 support." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#overview">
+      <span>Khalti.PaymentSdk Docs</span>
+      <span class="badges">
+        <span class="badge">v1.1.0</span>
+        <span class="badge">net8.0 · net10.0</span>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <input id="tocSearch" class="search-box" type="search" placeholder="Filter sections..." aria-label="Filter documentation sections" />
+      <button id="themeToggle" class="btn" type="button">Light Mode</button>
+      <button id="menuToggle" class="btn menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="nav-group-title">Getting Started</div>
+      <a class="nav-link active" href="#overview">Overview &amp; Key Features</a>
+      <a class="nav-link" href="#packages">Packages</a>
+      <a class="nav-link" href="#installation">Installation</a>
+      <a class="nav-link" href="#quickstart">Quick Start &amp; Configuration</a>
+
+      <div class="nav-group-title">KPG-2 Core Flows</div>
+      <a class="nav-link" href="#initiation">Payment Initiation</a>
+      <a class="nav-link" href="#verification">Lookup &amp; Verification</a>
+      <a class="nav-link" href="#recovery">Timeout &amp; Ambiguous Recovery</a>
+      <a class="nav-link" href="#idempotency">Idempotency Protection</a>
+
+      <div class="nav-group-title">ASP.NET Core &amp; Legacy</div>
+      <a class="nav-link" href="#aspnetcore">ASP.NET Core Integration</a>
+      <a class="nav-link" href="#endpoints">Minimal API Endpoints</a>
+      <a class="nav-link" href="#legacy">Legacy v2 Support</a>
+
+      <div class="nav-group-title">Operations &amp; Reference</div>
+      <a class="nav-link" href="#operations">Refunds, Transactions &amp; Banks</a>
+      <a class="nav-link" href="#security">Security &amp; Observability</a>
+      <a class="nav-link" href="#api">API Reference</a>
+      <a class="nav-link" href="#links">Links &amp; License</a>
+    </aside>
+
+    <main class="content">
+      <section class="hero" id="overview">
+        <h1>Khalti.PaymentSdk for .NET</h1>
+        <p>
+          A standalone, production-grade .NET SDK for integrating the <strong>Khalti Payment Gateway v2 (KPG-2)</strong>
+          into modern C# and ASP.NET Core applications—featuring authoritative server-side verification,
+          price-tampering defense, timeout recovery, idempotency protection, refunds, and legacy v2 compatibility.
+        </p>
+        <div class="grid-cards">
+          <div class="card">
+            <h4>KPG-2 Checkout &amp; Lookup</h4>
+            <p>Initiate hosted payment sessions with amount breakdowns and line items, then verify via <code>/api/v2/epayment/lookup/</code>.</p>
+          </div>
+          <div class="card">
+            <h4>Tamper &amp; Duplicate Defense</h4>
+            <p>Automatic <code>Completed</code> state checks, amount cross-checking, and <code>IKhaltiIdempotencyStore</code> protection.</p>
+          </div>
+          <div class="card">
+            <h4>ASP.NET Core Ready</h4>
+            <p>Includes <code>KhaltiCallbackParser</code>, <code>KhaltiPaymentRedirectResult</code>, and <code>MapKhaltiPaymentEndpoints</code>.</p>
+          </div>
+          <div class="card">
+            <h4>Security &amp; Observability</h4>
+            <p><code>KhaltiSanitizer</code> redacts secrets, OTPs, PINs, and tokens; <code>KhaltiLoggingDelegatingHandler</code> tracks latency.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="packages">
+        <h2>Packages</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Package</th>
+              <th>Purpose</th>
+              <th>Target Frameworks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Khalti.PaymentSdk</code></td>
+              <td>Core gateway client, KPG-2, verification, timeout recovery, idempotency, refunds, transactions, banks</td>
+              <td><code>net8.0</code>, <code>net10.0</code></td>
+            </tr>
+            <tr>
+              <td><code>Khalti.PaymentSdk.AspNetCore</code></td>
+              <td>ASP.NET Core callback parsing, HTML auto-redirect, and Minimal API endpoint route suite</td>
+              <td><code>net8.0</code>, <code>net10.0</code></td>
+            </tr>
+            <tr>
+              <td><code>Khalti.PaymentSdk.Legacy</code></td>
+              <td>Legacy v2 widget token verification (<code>/api/v2/payment/verify/</code>)</td>
+              <td><code>net8.0</code>, <code>net10.0</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="installation">
+        <h2>Installation</h2>
+        <p>Install the core package and optional integration packages via the .NET CLI:</p>
+        <pre><code># Core SDK
+dotnet add package Khalti.PaymentSdk
+
+# Optional ASP.NET Core integration helpers
+dotnet add package Khalti.PaymentSdk.AspNetCore
+
+# Optional Legacy v2 client
+dotnet add package Khalti.PaymentSdk.Legacy</code></pre>
+      </section>
+
+      <section id="quickstart">
+        <h2>Quick Start &amp; Configuration</h2>
+        <h3>1. Configuration (<code>appsettings.json</code>)</h3>
+        <pre><code>{
+  "Khalti": {
+    "Environment": "Sandbox",
+    "SecretKey": "test_secret_key_your_sandbox_key_here"
+  }
+}</code></pre>
+
+        <h3>2. Register Services (<code>Program.cs</code>)</h3>
+        <pre><code>using Khalti.PaymentSdk.DependencyInjection;
+using Khalti.PaymentSdk.AspNetCore.DependencyInjection;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Core Khalti SDK
+builder.Services.AddKhaltiPaymentSdk(builder.Configuration.GetSection("Khalti"));
+
+// Optional ASP.NET Core helpers
+builder.Services.AddKhaltiAspNetCore();
+
+var app = builder.Build();</code></pre>
+      </section>
+
+      <section id="initiation">
+        <h2>Payment Initiation (KPG-2)</h2>
+        <p>Use <code>IKhaltiPaymentClient.InitiatePaymentAsync</code> to create a KPG-2 payment session and obtain the hosted <code>payment_url</code> and <code>pidx</code>.</p>
+        <pre><code>var request = new KhaltiInitiatePaymentRequest
+{
+    ReturnUrl = "https://example.com/payments/khalti/callback",
+    WebsiteUrl = "https://example.com",
+    Amount = KhaltiMoney.FromRupees(100m), // 10,000 paisa
+    PurchaseOrderId = "ORD-1001",
+    PurchaseOrderName = "Premium Membership",
+    CustomerInfo = new KhaltiCustomerInfo
+    {
+        Name = "Aarav Sharma",
+        Email = "aarav@example.com",
+        Phone = "9800000000"
+    }
+};
+
+KhaltiInitiatePaymentResponse response = await khaltiClient.InitiatePaymentAsync(request, cancellationToken);
+// Redirect user to response.PaymentUrl and store response.Pidx</code></pre>
+      </section>
+
+      <section id="verification">
+        <h2>Lookup &amp; Authoritative Verification</h2>
+        <p>Never trust client-side query parameters alone. Always verify the transaction server-to-server using <code>VerifyPaymentAsync</code> or <code>LookupPaymentAsync</code>.</p>
+        <pre><code>KhaltiVerificationResult result = await khaltiClient.VerifyPaymentAsync(
+    new KhaltiVerifyPaymentRequest
+    {
+        Pidx = pidx,
+        ExpectedAmountPaisa = expectedAmountPaisa
+    },
+    cancellationToken);
+
+if (result.IsVerified)
+{
+    // Safe to fulfill order
+}</code></pre>
+      </section>
+
+      <section id="recovery">
+        <h2>Timeout &amp; Ambiguous State Recovery</h2>
+        <p>When a network dropout or timeout leaves a payment in an ambiguous state, call <code>RecoverTransactionAsync</code> to reconcile safely with Khalti before re-initiating.</p>
+        <pre><code>KhaltiRecoveryResult recovery = await khaltiClient.RecoverTransactionAsync(
+    pidx,
+    expectedAmountPaisa,
+    cancellationToken);</code></pre>
+      </section>
+
+      <section id="idempotency">
+        <h2>Idempotency Protection</h2>
+        <p><code>IKhaltiIdempotencyStore</code> (with built-in <code>InMemoryKhaltiIdempotencyStore</code>) prevents duplicate order fulfillment on repeated redirects or concurrent callbacks. Implement <code>IKhaltiIdempotencyStore</code> for distributed Redis/SQL backing in multi-instance deployments.</p>
+      </section>
+
+      <section id="aspnetcore">
+        <h2>ASP.NET Core Integration</h2>
+        <p><code>Khalti.PaymentSdk.AspNetCore</code> provides:</p>
+        <ul>
+          <li><code>KhaltiCallbackParser</code> — Strongly typed parsing of Khalti return URL query parameters.</li>
+          <li><code>KhaltiPaymentRedirectResult</code> — Auto-submitting HTML redirect with graceful fallback.</li>
+          <li><code>IKhaltiCallbackHandler</code> — Clean abstraction for handling verified callbacks.</li>
+        </ul>
+      </section>
+
+      <section id="endpoints">
+        <h2>Minimal API Endpoints</h2>
+        <p>Mount the complete Minimal API route group with <code>MapKhaltiPaymentEndpoints()</code>:</p>
+        <pre><code>app.MapGroup("/api/payments/khalti")
+   .MapKhaltiPaymentEndpoints();</code></pre>
+        <p>Exposed routes include <code>/initiate</code>, <code>/checkout</code>, <code>/callback</code>, <code>/lookup/{pidx}</code>, <code>/banks</code>, and <code>/refund</code>.</p>
+      </section>
+
+      <section id="legacy">
+        <h2>Legacy v2 Support</h2>
+        <p>For applications migrating from Khalti's legacy v2 widget, <code>Khalti.PaymentSdk.Legacy</code> provides <code>IKhaltiLegacyClient</code> for token verification against <code>/api/v2/payment/verify/</code>.</p>
+        <pre><code>builder.Services.AddKhaltiLegacySdk(builder.Configuration.GetSection("Khalti"));</code></pre>
+      </section>
+
+      <section id="operations">
+        <h2>Refunds, Transactions &amp; Partner Banks</h2>
+        <ul>
+          <li><strong>Refunds:</strong> Full and partial refunds for Wallet and Banking transactions via <code>POST /api/merchant-transaction/{id}/refund/</code>.</li>
+          <li><strong>Merchant Transactions:</strong> Paginated transaction list querying and individual transaction detail retrieval.</li>
+          <li><strong>Partner Banks:</strong> Live discovery of eBanking and Mobile Banking institutions via <code>GET /api/v5/bank/</code>.</li>
+        </ul>
+      </section>
+
+      <section id="security">
+        <h2>Security &amp; Observability</h2>
+        <ul>
+          <li><code>KhaltiSanitizer</code> — Automatically redacts secret keys, OTPs, PINs, tokens, and authorization headers in logs.</li>
+          <li><code>KhaltiLoggingDelegatingHandler</code> — High-performance HTTP delegating handler with stopwatch latency tracking.</li>
+          <li><strong>HTTPS Enforcement:</strong> Production environment requires HTTPS endpoints.</li>
+          <li><strong>Money Precision:</strong> <code>KhaltiMoney</code> represents amounts in integer paisa to avoid floating-point rounding errors.</li>
+        </ul>
+      </section>
+
+      <section id="api">
+        <h2>API Reference</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Namespace</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>IKhaltiPaymentClient</code></td>
+              <td><code>Khalti.PaymentSdk.Abstractions</code></td>
+              <td>Primary client for initiation, lookup, verification, recovery, refunds, transactions, and banks.</td>
+            </tr>
+            <tr>
+              <td><code>KhaltiOptions</code></td>
+              <td><code>Khalti.PaymentSdk.Configuration</code></td>
+              <td>Configuration options (<code>Environment</code>, <code>SecretKey</code>, timeouts, base URLs).</td>
+            </tr>
+            <tr>
+              <td><code>KhaltiMoney</code></td>
+              <td><code>Khalti.PaymentSdk.Models.Common</code></td>
+              <td>Paisa-based monetary value object with rupee conversion helpers.</td>
+            </tr>
+            <tr>
+              <td><code>IKhaltiIdempotencyStore</code></td>
+              <td><code>Khalti.PaymentSdk.Abstractions</code></td>
+              <td>Idempotency lock/state store for preventing duplicate fulfillment.</td>
+            </tr>
+            <tr>
+              <td><code>KhaltiCallbackParser</code></td>
+              <td><code>Khalti.PaymentSdk.AspNetCore.Callbacks</code></td>
+              <td>Parses return URL query parameters into <code>KhaltiCallbackPayload</code>.</td>
+            </tr>
+            <tr>
+              <td><code>IKhaltiLegacyClient</code></td>
+              <td><code>Khalti.PaymentSdk.Legacy.Abstractions</code></td>
+              <td>Legacy v2 widget token verification client.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="links">
+        <h2>Links &amp; License</h2>
+        <ul>
+          <li><strong>GitHub Repository:</strong> <a href="https://github.com/maheshdharhari/Khalti.PaymentSdk" target="_blank" rel="noopener">maheshdharhari/Khalti.PaymentSdk</a></li>
+          <li><strong>Official Khalti Docs:</strong> <a href="https://docs.khalti.com/" target="_blank" rel="noopener">docs.khalti.com</a></li>
+          <li><strong>License:</strong> MIT License</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const menuToggle = document.getElementById('menuToggle');
+      const sidebar = document.getElementById('sidebar');
+      const tocSearch = document.getElementById('tocSearch');
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+
+      // Theme persistence
+      const savedTheme = localStorage.getItem('khalti-docs-theme') || 'dark';
+      root.setAttribute('data-theme', savedTheme);
+      themeToggle.textContent = savedTheme === 'dark' ? 'Light Mode' : 'Dark Mode';
+
+      themeToggle.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('khalti-docs-theme', next);
+        themeToggle.textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+      });
+
+      // Mobile menu toggle
+      menuToggle.addEventListener('click', () => {
+        const isOpen = sidebar.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      // Filter sidebar links
+      tocSearch.addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        navLinks.forEach((link) => {
+          link.style.display = link.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+
+      // Active link on click
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          navLinks.forEach((l) => l.classList.remove('active'));
+          link.classList.add('active');
+          sidebar.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Copy buttons for code blocks
+      document.querySelectorAll('pre').forEach((pre) => {
+        const btn = document.createElement('button');
+        btn.className = 'copy-btn';
+        btn.type = 'button';
+        btn.textContent = 'Copy';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText || pre.innerText;
+          await navigator.clipboard.writeText(code);
+          btn.textContent = 'Copied!';
+          setTimeout(() => (btn.textContent = 'Copy'), 1500);
+        });
+        pre.style.position = 'relative';
+        pre.appendChild(btn);
+      });
+    })();
+  </script>
+</body>
+</html>
