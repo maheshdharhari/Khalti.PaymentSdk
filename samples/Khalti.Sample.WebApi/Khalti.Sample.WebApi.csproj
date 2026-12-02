@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Khalti.PaymentSdk\Khalti.PaymentSdk.csproj" />
+    <ProjectReference Include="..\..\src\Khalti.PaymentSdk.AspNetCore\Khalti.PaymentSdk.AspNetCore.csproj" />
+  </ItemGroup>
+
+</Project>

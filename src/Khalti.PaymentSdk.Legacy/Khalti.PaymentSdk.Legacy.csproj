@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Legacy Khalti v2 token-based payment verification client and compatibility adapters.</Description>
+    <PackageId>Khalti.PaymentSdk.Legacy</PackageId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Khalti.PaymentSdk\Khalti.PaymentSdk.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/Khalti.Sample.WebApi/Khalti.Sample.WebApi.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Khalti.PaymentSdk.AspNetCore/Khalti.PaymentSdk.AspNetCore.csproj" />
+    <Project Path="src/Khalti.PaymentSdk.Legacy/Khalti.PaymentSdk.Legacy.csproj" />
+    <Project Path="src/Khalti.PaymentSdk/Khalti.PaymentSdk.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Khalti.PaymentSdk.AspNetCore.Tests/Khalti.PaymentSdk.AspNetCore.Tests.csproj" />
+    <Project Path="tests/Khalti.PaymentSdk.ContractTests/Khalti.PaymentSdk.ContractTests.csproj" />
+    <Project Path="tests/Khalti.PaymentSdk.IntegrationTests/Khalti.PaymentSdk.IntegrationTests.csproj" />
+    <Project Path="tests/Khalti.PaymentSdk.Tests/Khalti.PaymentSdk.Tests.csproj" />
+  </Folder>
+</Solution>
