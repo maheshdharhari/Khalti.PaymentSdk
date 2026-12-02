@@ -301,6 +301,8 @@ To simulate end-user wallet checkout on `https://dev.khalti.com`:
 
 ## Documentation
 
+- **Online Documentation**: [Khalti.PaymentSdk — .NET Documentation](https://khalti.maheshyadav.com.np/)
+
 Comprehensive design and specification documents are located in `docs/`:
 - [API Coverage Matrix](docs/API_COVERAGE_MATRIX.md)
 - [Official API Reference](docs/OFFICIAL_API_REFERENCE.md)
