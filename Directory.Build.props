@@ -6,20 +6,27 @@
     <LangVersion>latest</LangVersion>
     
     <!-- Package Information -->
-    <Authors>Khalti Payment SDK Contributors</Authors>
-    <Company>Open Source</Company>
+    <Authors>Mahesh Kumar Yadav</Authors>
+    <Company>Mahesh Kumar Yadav</Company>
     <Product>Khalti Payment SDK for .NET</Product>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://docs.khalti.com</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/khalti/khalti-dotnet-sdk</RepositoryUrl>
+    <PackageProjectUrl>https://khalti.maheshyadav.com.np/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/maheshdharhari/Khalti.PaymentSdk</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
     <PackageTags>khalti;payment;gateway;nepal;fintech;sdk;kpg2;aspnetcore</PackageTags>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <NoWarn>$(NoWarn);1591</NoWarn>
   </PropertyGroup>
 
   <ItemGroup Condition="'$(IsPackable)' != 'false'">
     <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" />
+    <None Include="$(MSBuildThisFileDirectory)docs\icon.png" Pack="true" PackagePath="\" />
   </ItemGroup>
 </Project>
