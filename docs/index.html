@@ -20,43 +20,57 @@
     </a>
     <div class="topbar-actions">
       <input id="tocSearch" class="search-box" type="search" placeholder="Filter sections..." aria-label="Filter documentation sections" />
-      <button id="themeToggle" class="btn" type="button">Light Mode</button>
+      <a class="btn" href="https://buymemomo.com/maheshdharhari" target="_blank" rel="noopener">🥟 Support</a>
+      <button id="themeToggle" class="btn" type="button" aria-label="Toggle theme" title="Toggle theme">☀️</button>
       <button id="menuToggle" class="btn menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
     </div>
   </header>
 
   <div class="layout">
     <aside class="sidebar" id="sidebar">
-      <details class="nav-group" open>
-        <summary class="nav-group-title">Getting Started</summary>
-        <a class="nav-link active" href="#overview">Overview &amp; Key Features</a>
-        <a class="nav-link" href="#packages">Packages</a>
-        <a class="nav-link" href="#installation">Installation</a>
-        <a class="nav-link" href="#quickstart">Quick Start &amp; Configuration</a>
-      </details>
+      <div class="sidebar-brand">
+        <img src="khalti.svg" alt="Khalti.PaymentSdk" width="24" height="24" />
+        <span>Khalti.PaymentSdk Docs</span>
+      </div>
 
-      <details class="nav-group" open>
-        <summary class="nav-group-title">KPG-2 Core Flows</summary>
-        <a class="nav-link" href="#initiation">Payment Initiation</a>
-        <a class="nav-link" href="#verification">Lookup &amp; Verification</a>
-        <a class="nav-link" href="#recovery">Timeout &amp; Ambiguous Recovery</a>
-        <a class="nav-link" href="#idempotency">Idempotency Protection</a>
-      </details>
+      <div class="nav-group">
+        <button class="nav-group-title" type="button" aria-expanded="true">Getting Started</button>
+        <div class="nav-group-links">
+          <a class="nav-link active" href="#overview">Overview &amp; Key Features</a>
+          <a class="nav-link" href="#packages">Packages</a>
+          <a class="nav-link" href="#installation">Installation</a>
+          <a class="nav-link" href="#quickstart">Quick Start &amp; Configuration</a>
+        </div>
+      </div>
 
-      <details class="nav-group" open>
-        <summary class="nav-group-title">ASP.NET Core &amp; Legacy</summary>
-        <a class="nav-link" href="#aspnetcore">ASP.NET Core Integration</a>
-        <a class="nav-link" href="#endpoints">Minimal API Endpoints</a>
-        <a class="nav-link" href="#legacy">Legacy v2 Support</a>
-      </details>
+      <div class="nav-group">
+        <button class="nav-group-title" type="button" aria-expanded="true">KPG-2 Core Flows</button>
+        <div class="nav-group-links">
+          <a class="nav-link" href="#initiation">Payment Initiation</a>
+          <a class="nav-link" href="#verification">Lookup &amp; Verification</a>
+          <a class="nav-link" href="#recovery">Timeout &amp; Ambiguous Recovery</a>
+          <a class="nav-link" href="#idempotency">Idempotency Protection</a>
+        </div>
+      </div>
 
-      <details class="nav-group" open>
-        <summary class="nav-group-title">Operations &amp; Reference</summary>
-        <a class="nav-link" href="#operations">Refunds, Transactions &amp; Banks</a>
-        <a class="nav-link" href="#security">Security &amp; Observability</a>
-        <a class="nav-link" href="#api">API Reference</a>
-        <a class="nav-link" href="#links">Links &amp; License</a>
-      </details>
+      <div class="nav-group">
+        <button class="nav-group-title" type="button" aria-expanded="true">ASP.NET Core &amp; Legacy</button>
+        <div class="nav-group-links">
+          <a class="nav-link" href="#aspnetcore">ASP.NET Core Integration</a>
+          <a class="nav-link" href="#endpoints">Minimal API Endpoints</a>
+          <a class="nav-link" href="#legacy">Legacy v2 Support</a>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <button class="nav-group-title" type="button" aria-expanded="true">Operations &amp; Reference</button>
+        <div class="nav-group-links">
+          <a class="nav-link" href="#operations">Refunds, Transactions &amp; Banks</a>
+          <a class="nav-link" href="#security">Security &amp; Observability</a>
+          <a class="nav-link" href="#api">API Reference</a>
+          <a class="nav-link" href="#links">Links &amp; License</a>
+        </div>
+      </div>
     </aside>
 
     <main class="content">
@@ -89,7 +103,8 @@
 
       <section id="packages">
         <h2>Packages</h2>
-        <table>
+        <div class="table-wrap">
+          <table>
           <thead>
             <tr>
               <th>Package</th>
@@ -114,7 +129,8 @@
               <td><code>net8.0</code>, <code>net10.0</code></td>
             </tr>
           </tbody>
-        </table>
+          </table>
+        </div>
       </section>
 
       <section id="installation">
@@ -277,7 +293,8 @@ if (result.IsVerified)
 
       <section id="api">
         <h2>API Reference</h2>
-        <table>
+        <div class="table-wrap">
+          <table>
           <thead>
             <tr>
               <th>Type</th>
@@ -317,7 +334,8 @@ if (result.IsVerified)
               <td>Legacy v2 widget token verification client.</td>
             </tr>
           </tbody>
-        </table>
+          </table>
+        </div>
       </section>
 
       <section id="links">
@@ -329,6 +347,10 @@ if (result.IsVerified)
           <li><strong>License:</strong> MIT License</li>
         </ul>
       </section>
+      <footer class="footer">
+        <span>Khalti.PaymentSdk Documentation &middot; v1.0.0</span>
+        <span>&copy; 2026 Mahesh Dharhari &middot; MIT License</span>
+      </footer>
     </main>
   </div>
 
@@ -346,7 +368,7 @@ if (result.IsVerified)
       const getInitialTheme = () => localStorage.getItem('khalti-docs-theme') || (prefersLight && prefersLight.matches ? 'light' : 'dark');
       const applyTheme = (theme) => {
         root.setAttribute('data-theme', theme);
-        themeToggle.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+        themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
       };
 
       applyTheme(getInitialTheme());
@@ -366,9 +388,41 @@ if (result.IsVerified)
       });
 
       // Mobile menu toggle
-      menuToggle.addEventListener('click', () => {
+      const closeSidebar = () => {
+        sidebar.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰ Menu';
+      };
+
+      menuToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
         const isOpen = sidebar.classList.toggle('open');
         menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.textContent = isOpen ? '✕ Close' : '☰ Menu';
+      });
+
+      document.addEventListener('click', (e) => {
+        if (sidebar.classList.contains('open') && !sidebar.contains(e.target) && e.target !== menuToggle) {
+          closeSidebar();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+          closeSidebar();
+        }
+      });
+
+      // Collapsible sidebar groups
+      document.querySelectorAll('.nav-group-title').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          const links = btn.nextElementSibling;
+          if (links && links.classList.contains('nav-group-links')) {
+            links.classList.toggle('collapsed', expanded);
+          }
+        });
       });
 
       // Filter sidebar links
@@ -384,8 +438,7 @@ if (result.IsVerified)
         link.addEventListener('click', () => {
           navLinks.forEach((l) => l.classList.remove('active'));
           link.classList.add('active');
-          sidebar.classList.remove('open');
-          menuToggle.setAttribute('aria-expanded', 'false');
+          closeSidebar();
         });
       });
 
