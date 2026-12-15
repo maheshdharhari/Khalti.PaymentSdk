@@ -209,6 +209,7 @@ a { color: inherit; }
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
 }
+.sidebar-brand { display: none; }
 .nav-group { margin-bottom: 14px; }
 .nav-group-title {
   width: 100%;
@@ -680,12 +681,27 @@ tr:last-child td { border-bottom: 0; }
     max-width: 88vw;
     height: 100vh;
     transform: translateX(-102%);
-    padding: 74px 14px 20px;
+    padding: 16px 14px 20px;
     background: var(--surface-raised);
     border-right: 1px solid var(--border);
     transition: transform 180ms ease;
   }
   .sidebar.open { transform: translateX(0); }
+  .sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 0 0 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 750;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .sidebar-brand img { display: block; width: 24px; height: 24px; }
   .menu-open::after {
     content: "";
     position: fixed;
