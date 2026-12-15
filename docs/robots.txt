@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://khalti.maheshyadav.com.np/sitemap.xml
