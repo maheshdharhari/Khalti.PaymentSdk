@@ -155,7 +155,7 @@ a { color: inherit; }
   font-size: 10px;
   white-space: nowrap;
 }
-.search-icon { font-size: 18px; line-height: 1; }
+.search-icon { font-size: 18px; line-height: -1; }
 .theme-picker select {
   height: 36px;
   border: 1px solid var(--border);
