@@ -485,6 +485,7 @@ builder.Services.AddKhaltiLegacySupport();</code></pre>
       const root = document.documentElement;
       const themeMode = document.getElementById('themeMode');
       const menuToggle = document.getElementById('menuToggle');
+      const menuToggleIcon = menuToggle.querySelector('span');
       const sidebar = document.getElementById('sidebar');
       const navLinks = Array.from(document.querySelectorAll('.nav-link'));
       const sections = Array.from(document.querySelectorAll('main section[id]'));
@@ -512,12 +513,16 @@ builder.Services.AddKhaltiLegacySupport();</code></pre>
       const closeSidebar = () => {
         sidebar.classList.remove('open');
         menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+        menuToggleIcon.textContent = '☰';
         document.body.classList.remove('menu-open');
       };
       menuToggle.addEventListener('click', (event) => {
         event.stopPropagation();
         const open = sidebar.classList.toggle('open');
         menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        menuToggleIcon.textContent = open ? '×' : '☰';
         document.body.classList.toggle('menu-open', open);
       });
       document.addEventListener('click', (event) => {
